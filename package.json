@@ -8,7 +8,7 @@
   },
   "scripts": {
     "mock": "node mock-shopify/server.js",
-    "test": "node --test tests/mock-server.test.js && node --test tests/daily-report.test.js && node --test tests/renewal-alerts.test.js",
+    "test": "node --test tests/mock-server.test.js && node --test tests/daily-report.test.js && node --test tests/renewal-alerts.test.js && node --test tests/webhook-hmac.test.js",
     "lint": "echo 'no linter configured yet'"
   },
   "dependencies": {

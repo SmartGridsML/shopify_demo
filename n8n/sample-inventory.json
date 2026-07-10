@@ -1,0 +1,13 @@
+{
+  "inventory_item_id": 9000000001,
+  "location_id": 1234567890,
+  "available": 3,
+  "updated_at": "2024-10-15T10:00:00Z",
+  "admin_graphql_api_id": "gid://shopify/InventoryLevel/9000000001?inventory_item_id=9000000001",
+  "inventory_item": {
+    "id": 9000000001,
+    "sku": "SKU-001-1"
+  },
+  "product_title": "Ergonomic Office Chair",
+  "variant_title": "Default Title"
+}

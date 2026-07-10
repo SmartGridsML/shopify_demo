@@ -1,0 +1,123 @@
+{
+  "name": "Shopify — High-Value / High-Risk Order Alert",
+  "nodes": [
+    {
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Shopify Webhook — orders/create",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "shopify-order-created",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "shopify/order-created",
+        "responseMode": "onReceived",
+        "responseData": "noData",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "a1b2c3d4-0002-0002-0002-000000000002",
+      "name": "Verify HMAC Signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "jsCode": "// Verify Shopify HMAC-SHA256 signature\n// Set N8N_WEBHOOK_SECRET in n8n environment variables or credentials.\nconst crypto = require('crypto');\n\nconst secret = $env.N8N_WEBHOOK_SECRET || '';\nconst signature = $input.first().headers['x-shopify-hmac-sha256'] || '';\nconst rawBody = $input.first().rawBody || '';\n\nif (!secret) throw new Error('N8N_WEBHOOK_SECRET is not set');\n\nconst computed = crypto\n  .createHmac('sha256', secret)\n  .update(Buffer.from(rawBody, 'utf8'))\n  .digest('base64');\n\nconst a = Buffer.from(computed);\nconst b = Buffer.from(signature);\nconst valid = a.length === b.length && crypto.timingSafeEqual(a, b);\n\nif (!valid) {\n  throw new Error('HMAC verification failed — possible replay or spoofed webhook');\n}\n\n// Parse the body and pass it downstream\nconst order = JSON.parse(rawBody);\nreturn [{ json: order }];"
+      }
+    },
+    {
+      "id": "a1b2c3d4-0003-0003-0003-000000000003",
+      "name": "Filter — High Value or High Risk",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [680, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "cond-001",
+              "leftValue": "={{ $json.total_price }}",
+              "rightValue": "200",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "cond-002",
+              "leftValue": "={{ $json.risk_level }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "any"
+        }
+      }
+    },
+    {
+      "id": "a1b2c3d4-0004-0004-0004-000000000004",
+      "name": "Gmail — Send Order Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [900, 220],
+      "parameters": {
+        "sendTo": "={{ $env.ALERT_EMAIL }}",
+        "subject": "=[{{ $json.risk_level === 'high' ? '🚨 HIGH RISK' : '💰 High Value' }}] Order {{ $json.name }} — {{ $json.currency }} {{ $json.total_price }}",
+        "emailType": "html",
+        "message": "=<div style=\"font-family:sans-serif;max-width:600px;\">\n  <h2>{{ $json.risk_level === 'high' ? '🚨 High-Risk Order' : '💰 High-Value Order' }}</h2>\n  <table style=\"border-collapse:collapse;width:100%;font-size:14px;\">\n    <tr><td style=\"padding:6px;color:#6b7280;\">Order</td><td style=\"padding:6px;\"><strong>{{ $json.name }}</strong></td></tr>\n    <tr><td style=\"padding:6px;color:#6b7280;\">Customer</td><td style=\"padding:6px;\">{{ $json.customer.first_name }} {{ $json.customer.last_name }} ({{ $json.customer.email }})</td></tr>\n    <tr><td style=\"padding:6px;color:#6b7280;\">Total</td><td style=\"padding:6px;\"><strong>{{ $json.currency }} {{ $json.total_price }}</strong></td></tr>\n    <tr><td style=\"padding:6px;color:#6b7280;\">Risk Level</td><td style=\"padding:6px;{{ $json.risk_level === 'high' ? 'color:#dc2626;font-weight:600;' : '' }}\">{{ $json.risk_level || 'low' }}</td></tr>\n    <tr><td style=\"padding:6px;color:#6b7280;\">Status</td><td style=\"padding:6px;\">{{ $json.financial_status }}</td></tr>\n    <tr><td style=\"padding:6px;color:#6b7280;\">Created</td><td style=\"padding:6px;\">{{ $json.created_at }}</td></tr>\n  </table>\n  <p style=\"margin-top:16px;\">\n    <a href=\"{{ $json.order_status_url }}\" style=\"background:#111;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;\">View Order in Shopify</a>\n  </p>\n  <p style=\"font-size:12px;color:#9ca3af;margin-top:24px;\">— Shopify Ops Toolkit (n8n)</p>\n</div>",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "id": "a1b2c3d4-0005-0005-0005-000000000005",
+      "name": "No-op — Ignored Orders",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [900, 400],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Shopify Webhook — orders/create": {
+      "main": [
+        [{ "node": "Verify HMAC Signature", "type": "main", "index": 0 }]
+      ]
+    },
+    "Verify HMAC Signature": {
+      "main": [
+        [{ "node": "Filter — High Value or High Risk", "type": "main", "index": 0 }]
+      ]
+    },
+    "Filter — High Value or High Risk": {
+      "main": [
+        [{ "node": "Gmail — Send Order Alert", "type": "main", "index": 0 }],
+        [{ "node": "No-op — Ignored Orders", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "shopify-ops-toolkit"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 6000000001,
+  "name": "#1001",
+  "email": "alice.smith0@gmail.com",
+  "created_at": "2024-10-15T09:32:00Z",
+  "financial_status": "paid",
+  "fulfillment_status": null,
+  "total_price": "248.50",
+  "currency": "EUR",
+  "risk_level": "high",
+  "customer": {
+    "id": 7000000001,
+    "first_name": "Alice",
+    "last_name": "Smith",
+    "email": "alice.smith0@gmail.com",
+    "orders_count": 3
+  },
+  "line_items": [
+    {
+      "title": "Ergonomic Office Chair",
+      "quantity": 1,
+      "price": "248.50",
+      "sku": "SKU-001-1"
+    }
+  ],
+  "order_status_url": "https://example.myshopify.com/orders/6000000001/authenticate"
+}
