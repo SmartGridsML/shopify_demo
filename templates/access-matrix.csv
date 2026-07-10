@@ -1,0 +1,10 @@
+role,Shopify Admin,Recharge,Klaviyo,NordPass,n8n,Gorgias,Hotjar,Shipstation,Loom,Google Workspace,Slack,Retool
+Owner / Director,admin,admin,admin,admin,admin,admin,admin,admin,admin,admin,admin,admin
+Head of E-commerce,admin,admin,write,read,none,read,write,admin,write,write,write,read
+Marketing Manager,none,none,admin,read,none,none,admin,none,write,write,write,none
+Operations Manager,write,read,none,read,write,write,none,admin,write,write,write,write
+Ops Engineer,write,none,none,admin,admin,none,none,write,write,write,write,admin
+Customer Success Lead,read,read,read,read,none,admin,none,read,write,write,write,none
+Finance,read,read,none,read,none,none,none,read,write,write,write,none
+New Hire (first 30 days),none,none,none,none,none,none,none,none,read,read,write,none
+Contractor,none,none,none,none,none,none,none,none,none,none,write,none

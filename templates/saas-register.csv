@@ -1,0 +1,13 @@
+tool,category,owner,monthly_cost_eur,billing_cadence,renewal_date,seats,seats_used,notes
+Shopify,E-commerce platform,Head of E-commerce,79.00,monthly,2026-08-01,5,4,Advanced plan — includes reporting and 3P shipping
+Recharge,Subscriptions,Head of E-commerce,99.00,monthly,2026-08-01,3,2,Subscription billing for recurring orders
+Klaviyo,Email & SMS marketing,Marketing Manager,150.00,monthly,2026-08-15,8,5,Tier based on contact count; review if contacts grow past 50k
+NordPass Business,Password manager,IT / Ops,4.99,monthly,2026-09-01,10,6,Shared vault for team credentials; enable SSO if on Entra
+n8n Cloud,Workflow automation,Ops Engineer,50.00,monthly,2026-08-20,2,2,Self-hosted alternative available if cost becomes an issue
+Gorgias,Customer support,Customer Success Lead,60.00,monthly,2026-09-15,4,3,Helpdesk with Shopify order sidebar; check ticket volume at renewal
+Hotjar,UX analytics,Marketing Manager,39.00,monthly,2026-10-01,3,1,Heatmaps & session recordings; only 1 active user — waste flag
+Shipstation,Shipping & fulfilment,Operations Manager,99.00,monthly,2026-08-10,3,3,Multi-carrier label printing; contract includes USPS discount
+Loom,Async video,HR / All-hands,12.50,monthly,2026-11-01,20,8,Company-wide licence; 12 seats unused — review before renewal
+Google Workspace,Productivity suite,IT / Ops,11.40,monthly,2026-08-01,15,14,Business Starter; upgrade path to Business Plus for more storage
+Slack,Internal comms,IT / Ops,7.25,monthly,2026-08-01,15,13,Pro plan; consider migrating to Google Chat if Workspace covers needs
+Retool,Internal tooling,Ops Engineer,10.00,monthly,2026-12-01,2,1,Used for ops dashboards; only 1 builder active — evaluate usage
