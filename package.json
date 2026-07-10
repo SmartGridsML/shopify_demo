@@ -8,7 +8,7 @@
   },
   "scripts": {
     "mock": "node mock-shopify/server.js",
-    "test": "node --experimental-vm-modules --test 'tests/**/*.test.js'",
+    "test": "node --test tests/mock-server.test.js && node --test tests/daily-report.test.js",
     "lint": "echo 'no linter configured yet'"
   },
   "dependencies": {
