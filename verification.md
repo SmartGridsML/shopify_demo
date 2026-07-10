@@ -178,7 +178,7 @@ Each phase has automated tests (`npm test`) that verify code correctness, and ma
 ```bash
 npm run mock &        # start mock on :3000
 sleep 1
-npm test              # runs all 4 test suites (83 tests total as of Phase 4)
+npm test              # runs all 4 test suites (88 tests total)
 kill %1               # stop mock
 ```
 
