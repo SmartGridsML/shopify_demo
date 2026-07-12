@@ -1,6 +1,8 @@
 # shopify-ops-toolkit
 
-A production-shaped operations toolkit for a Shopify store: automated daily sales reporting, SaaS renewal tracking, event-driven order/inventory alerts, and Shopify Flow configuration guides — all wired together and fully testable without real credentials.
+An operations toolkit for a Shopify DTC store — built to show how I approach the practical work: keeping access clean, SaaS costs under control, automations documented and tested, and Shopify connected to the rest of the stack without over-engineering it.
+
+Covers the full ops surface: Shopify Flow, Google Apps Script, n8n webhooks, SaaS register, access management, Recharge, onboarding/offboarding, and a mock Shopify API so everything runs in tests without real credentials.
 
 > **Built with AI, verified by me** — see [that section](#built-with-ai-verified-by-me) for details on where AI-generated code was wrong and how review caught it.
 
@@ -70,14 +72,14 @@ npm test
 
 | Directory | What it does |
 |-----------|-------------|
-| [`/mock-shopify`](./mock-shopify/) | Express mock of the Shopify Admin REST API — cursor pagination via Link headers, token auth, 429 rate limiting, 120 seeded orders + 25 products |
-| [`/shared`](./shared/) | Pure JS functions (no framework, no globals) shared between Node tests and Google Apps Script: `parseLinkHeader`, `aggregateOrders`, `diffNewOrders`, `buildSummaryEmail`, `withRetry`, `findUpcomingRenewals`, `verifyShopifyWebhook` |
+| [`/templates`](./templates/) | `saas-register.csv` (12 tools, renewal dates, seat utilisation, waste flags) · `access-matrix.csv` (9 roles × 12 platforms, least-privilege defaults) · `app-audit.csv` (quarterly Shopify app review with conflict risk and recommended actions) |
+| [`/flow-automations`](./flow-automations/) | Step-by-step configuration guides for 4 Shopify Flow automations (fraud detection, high-value order tagging, inventory alert, repeat-customer segmentation) — written for someone who has never used Flow |
+| [`/docs`](./docs/) | [Runbook](./docs/runbook.md) · [Recharge guide](./docs/recharge-guide.md) · [Onboarding & offboarding](./docs/onboarding-offboarding.md) · [Script inventory](./docs/script-inventory.md) · [Testing guide](./docs/testing.md) · [Access management](./docs/access-management.md) |
 | [`/apps-script`](./apps-script/) | Daily sales report + weekly renewal alerts — `clasp`-deployable `.gs` files with full pagination, idempotency, exponential backoff, and failure alerting |
 | [`/n8n`](./n8n/) | Two importable workflow JSON exports: high-value/high-risk order alert and low-inventory alert, both with HMAC signature verification |
-| [`/flow-automations`](./flow-automations/) | Step-by-step configuration guides for 4 Shopify Flow automations — written for someone who has never used Flow |
-| [`/templates`](./templates/) | `saas-register.csv` (12 tools, renewal dates, seat utilisation) and `access-matrix.csv` (9 roles × 12 platforms, least-privilege defaults) |
+| [`/shared`](./shared/) | Pure JS functions shared between Node tests and Google Apps Script: `parseLinkHeader`, `aggregateOrders`, `diffNewOrders`, `buildSummaryEmail`, `withRetry`, `findUpcomingRenewals`, `verifyShopifyWebhook` |
 | [`/scripts`](./scripts/) | `sign-webhook.js` — CLI to generate `X-Shopify-Hmac-Sha256` headers for curl-based webhook tests |
-| [`/docs`](./docs/) | [Runbook](./docs/runbook.md) · [Script inventory](./docs/script-inventory.md) · [Testing guide](./docs/testing.md) · [Access management](./docs/access-management.md) |
+| [`/mock-shopify`](./mock-shopify/) | Express mock of the Shopify Admin REST API — enables the full test suite to run without any Shopify account (cursor pagination, token auth, 429 rate limiting, 120 seeded orders + 25 products) |
 
 ---
 
@@ -196,10 +198,11 @@ shopify-ops-toolkit/
 ├── shared/                Pure business-logic functions
 ├── apps-script/           Google Apps Script (.gs files + clasp config)
 ├── n8n/                   Workflow JSONs + sample payloads
-├── flow-automations/      Shopify Flow configuration guides
-├── templates/             saas-register.csv, access-matrix.csv
+├── flow-automations/      Shopify Flow configuration guides (4 automations)
+├── templates/             saas-register.csv, access-matrix.csv, app-audit.csv
 ├── scripts/               sign-webhook.js CLI
-├── docs/                  runbook, script-inventory, testing, access-management
+├── docs/                  runbook, recharge-guide, onboarding-offboarding,
+│                          script-inventory, testing, access-management
 ├── tests/                 Node test suites (node:test, no extra framework)
 ├── demo/                  Shopify embedded app scaffold (React Router v7)
 ├── .env.example           Environment variable template
