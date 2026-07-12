@@ -2,7 +2,7 @@
 
 Every automated component in this repository — what it does, who owns it, when it runs, and what it needs.
 
-> **Last full review:** 2026-07-11  
+> **Last full review:** 2026-07-12  
 > Update the "Last tested" column whenever you run a component against a real store or re-verify it against the mock.
 
 ---

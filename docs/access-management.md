@@ -15,32 +15,15 @@ See [`/templates/access-matrix.csv`](../templates/access-matrix.csv) for role-by
 
 ---
 
-## Provisioning checklist (new hire / role change)
+## Provisioning and offboarding
 
-1. **Confirm role** with line manager before creating any accounts.
-2. For each platform where the role has `read`/`write`/`admin`:
-   - Create account using the company email (`@yourcompany.com`).
-   - Set access level to the matrix default — never higher without written approval.
-   - Add to the relevant team/group, not as an individual licence where possible (reduces waste).
-3. **2FA**: enforce on first login for every platform that supports it. Platforms with admin-level enforcement: Shopify, Google Workspace, NordPass.
-4. Add the new hire to the **NordPass shared vault** only after 2FA is active.
-5. Update `seats_used` in the SaaS register sheet within 24 hours.
-6. Send the new hire a welcome note with links to each tool and the IT contact for access issues.
+For the full step-by-step playbook — Day 0/Day 1 checklists, platform-by-platform provisioning, offboarding revocation order, and involuntary termination handling — see [`docs/onboarding-offboarding.md`](./onboarding-offboarding.md).
 
----
-
-## Offboarding checklist
-
-Complete within **2 hours** of the employee's last working moment.
-
-- [ ] Suspend (do not delete) Google Workspace account — preserves email history.
-- [ ] Revoke Shopify staff access.
-- [ ] Remove from Recharge, Klaviyo, Gorgias, Shipstation, n8n, Retool.
-- [ ] Remove from NordPass shared vault and rotate any credentials the person had admin access to.
-- [ ] Revoke Slack and Loom accounts.
-- [ ] Reassign any owned automations/flows to their line manager.
-- [ ] Update `seats_used` in the SaaS register.
-- [ ] Confirm with line manager that handover is complete before closing the checklist.
+Summary of key rules:
+- Never provision above the access-matrix default without written approval from the line manager
+- 2FA must be confirmed active before adding anyone to the NordPass shared vault
+- Offboarding: suspend Google Workspace and remove from NordPass **first** (these revoke OAuth tokens for many other platforms); complete all others within 2 hours
+- Update `seats_used` in `saas-register.csv` within 24 hours of any change
 
 ---
 

@@ -18,7 +18,7 @@ npm run mock
 npm test
 ```
 
-Expected output: **83 tests, 0 failures**.
+Expected output: **88 tests, 0 failures**.
 
 ### Run individual suites
 

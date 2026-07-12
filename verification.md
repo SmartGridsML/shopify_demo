@@ -173,6 +173,33 @@ Each phase has automated tests (`npm test`) that verify code correctness, and ma
 
 ---
 
+## Post-phase additions — Ops coverage
+
+These files were added after the 6-phase build to fill gaps against the target role. Verify each manually.
+
+### Recharge guide (`docs/recharge-guide.md`)
+
+- [ ] Open the guide and follow **Section 1** (Configure a subscription product) in a Recharge sandbox or dev store — confirm the selling plan appears at checkout
+- [ ] Follow **Section 3 — Cancellation survey**: enable the survey in Recharge, select "Too expensive" as a test customer — confirm the 20% discount offer appears and applies
+- [ ] Follow **Section 3 — Winback sequence**: check that the Klaviyo flow triggers on the `Subscription Cancelled` metric and the 3-email schedule is correct
+- [ ] **Quarterly checklist** (Section 4): run through all items against a real Recharge instance; confirm dunning recovery rate is visible in Recharge → Reports
+
+### Onboarding & offboarding (`docs/onboarding-offboarding.md`)
+
+- [ ] **New hire dry-run**: use the Day 1 checklist to provision a test Google account — confirm 2FA enforcement blocks sign-in until enrolled
+- [ ] **Offboarding dry-run**: suspend the test account in Google Workspace — confirm that any OAuth-linked platform (e.g. a Slack login via Google) is also blocked
+- [ ] Confirm the access log table is being maintained (add a row for each provisioning/revocation event)
+- [ ] Confirm `saas-register.csv` `seats_used` is updated within 24 hours of any change
+
+### Quarterly app audit (`templates/app-audit.csv`)
+
+- [ ] Import `templates/app-audit.csv` into Google Sheets — confirm all 12 rows and 11 columns import cleanly, no merged cells
+- [ ] Check the `conflict_risk` column — `high` rows (Loox + Stamped.io + Smile.io overlap) should be visible and actionable
+- [ ] Verify `action` column recommendations match your actual installed apps — update rows for your specific store before first use
+- [ ] Schedule a recurring quarterly calendar event to re-run this audit and update `last_reviewed` dates
+
+---
+
 ## Running all automated tests
 
 ```bash

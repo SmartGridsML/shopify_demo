@@ -60,11 +60,11 @@ npm install
 # Terminal 1 — start the mock Shopify API on :3000
 npm run mock
 
-# Terminal 2 — run all 83 tests
+# Terminal 2 — run all 88 tests
 npm test
 ```
 
-**Expected output:** 4 suites, 83 tests, 0 failures, ~3 seconds.
+**Expected output:** 4 suites, 88 tests, 0 failures, ~3 seconds.
 
 ---
 
