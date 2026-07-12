@@ -1,0 +1,13 @@
+app_name,category,install_date,monthly_cost_eur,plan,owner,last_reviewed,active_users,conflict_risk,performance_notes,action
+Recharge,Subscriptions,2024-03-01,99.00,Standard,Head of E-commerce,2025-10-01,3,low,Core to recurring revenue; no known conflicts,Keep — review plan tier at renewal
+Klaviyo,Email & SMS marketing,2024-01-15,150.00,Email + SMS,Marketing Manager,2025-10-01,5,low,High ROI; triggers off Shopify order events,Keep
+Gorgias,Customer support,2024-02-10,60.00,Starter,Customer Success Lead,2025-10-01,3,low,Order sidebar pulls from Shopify API — check token scope quarterly,Keep — monitor ticket volume for plan upgrade
+Yotpo Reviews,Reviews & UGC,2023-11-01,0.00,Free,Marketing Manager,2025-10-01,1,low,Injects review widgets; slight LCP impact on PDP — monitor,Keep; upgrade only if review volume justifies cost
+Route,Shipping protection,2024-05-20,0.00,Revenue share,Operations Manager,2025-10-01,1,medium,Adds JS to checkout; test after any Shopify checkout upgrade,Review — confirm revenue share margin is favourable
+Hotjar,UX analytics,2024-06-01,39.00,Observe Business,Marketing Manager,2025-10-01,1,low,Session recording only; 1 active user of 3 seats — waste flag,Downgrade to 1-seat plan or cancel; save €26/mo
+Stamped.io,Loyalty & rewards,2023-09-01,49.00,Basic,Marketing Manager,2025-07-01,2,medium,Overlaps with Yotpo Reviews — two review collection tools active,Audit overlap with Yotpo; deactivate one to reduce conflict risk
+Shipstation,Shipping & fulfilment,2024-01-01,99.00,Gold,Operations Manager,2025-10-01,3,low,Multi-carrier; USPS Commercial Plus discount included,Keep — renegotiate at renewal for volume discount
+Loox,Photo reviews,2024-08-15,19.99,Basic,Marketing Manager,2025-10-01,1,high,Conflicts with Stamped.io and Yotpo — three review apps active,Remove: redundant; Yotpo covers same functionality
+PageFly,Landing page builder,2024-04-01,29.00,Pay as you go,Marketing Manager,2025-10-01,1,medium,Overrides Shopify theme sections on 4 pages — document which pages,Keep with caution; document all overridden pages before next theme update
+AfterShip,Order tracking,2024-07-01,11.00,Essential,Operations Manager,2025-10-01,2,low,Tracking page hosted on AfterShip subdomain; branded tracking email goes through their SMTP,Keep — confirm DKIM/SPF alignment for tracking emails
+Smile.io,Rewards program,2023-12-01,49.00,Starter,Marketing Manager,2025-07-01,2,high,Conflicts with Stamped.io loyalty module — duplicate point systems active,Critical: customers earning points in two systems; deactivate one immediately
