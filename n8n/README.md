@@ -99,7 +99,7 @@ curl -X POST https://YOUR-N8N-DOMAIN/webhook/shopify/order-created \
 
 ```bash
 # Confirm sign-webhook.js output verifies against the same secret
-node -e "
+node --input-type=module --eval "
 import { verifyShopifyWebhook, signWebhookPayload } from './shared/verifyShopifyWebhook.js';
 import { readFileSync } from 'node:fs';
 const body = readFileSync('n8n/sample-order.json', 'utf8');
@@ -108,7 +108,7 @@ const sig = signWebhookPayload(body, secret);
 console.log('Signature:', sig);
 console.log('Valid:', verifyShopifyWebhook(body, sig, secret)); // → true
 console.log('Tampered:', verifyShopifyWebhook(body + ' ', sig, secret)); // → false
-" --input-type=module
+"
 ```
 
 ---
